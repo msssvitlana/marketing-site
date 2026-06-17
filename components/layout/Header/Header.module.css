@@ -1,12 +1,15 @@
 /* components/Header/Header.module.css */
 
 .header {
+  padding: 16px;
+  position: relative;
+  box-shadow: 0 4px 12px 0 rgba(19, 22, 39, 0.12);
+}
+
+.headerMain {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 16px;
-  position: relative;
-  box-shadow: 0 4px 12px 0 rgba(19, 22, 39, 0.12);
 }
 
 .logoLink {

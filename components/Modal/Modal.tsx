@@ -40,15 +40,7 @@ const Modal = ({ children, isOpen, onClose }: ModalProps) => {
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className={styles.modalWrap}>{children}</div>
-      <button
-        className={styles.closeButton}
-        onClick={onClose}
-        aria-label="Close modal"
-      >
-        <svg className={styles.icon} width={20} height={20}>
-          <use href="/icons/icon-close.svg#icon-close" />
-        </svg>
-      </button>
+      
     </div>,
     document.body,
   );
