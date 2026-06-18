@@ -1,14 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import styles from "./Navigation.module.css";
+import styles from "./NavigationPanel.module.css";
 import { navigation } from "@/constants/nav";
 import Dropdown from "../Dropdown/Dropdown";
-import { useState } from "react";
+import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import { withBlurClick } from "@/helper/utils";
+import { UiVariant } from "@/types/ui-variant";
 
-const Navigation = () => {
+type NavigationPanelProps = {
+  variant: UiVariant;
+  onClose?: () => void;
+};
+
+const NavigationPanel = ({ variant, onClose }: NavigationPanelProps) => {
   const [openId, setOpenId] = useState<string | null>(null);
 
   const pathname = usePathname();
@@ -21,9 +27,21 @@ const Navigation = () => {
     setOpenId(null);
   };
 
+  const handleLinkClick = React.useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      withBlurClick(e, onClose);
+    },
+    [onClose],
+  );
+
   return (
-    <nav aria-label="Main Navigation" className={styles.navigation}>
-      <ul className={styles.navigationList}>
+    <nav
+      aria-label="Main Navigation"
+      className={`${styles.navigation} ${variant === "header" ? styles.navigationHeader : styles.navigationMenu}`}
+    >
+      <ul
+        className={`${styles.navigationList} ${variant === "header" ? styles.navigationListHeader : styles.navigationListMenu}`}
+      >
         {navigation.map((item) => {
           const isSelected = pathname === item.link;
 
@@ -39,14 +57,15 @@ const Navigation = () => {
                   navItem={item}
                   onClick={() => toggleDrop(item.id)}
                   isOpen={openId === item.id}
-                  onClose={closeDrop}
+                  onCloseDropedown={closeDrop}
+                  onCloseMenu={onClose}
                   isSelected={isSelectedDrop}
                 />
               ) : item.link ? (
                 <Link
                   className={`${styles.navigationLink} ${isSelected ? styles.selected : ""}`}
                   href={item.link}
-                  onClick={(e) => withBlurClick(e)}
+                  onClick={handleLinkClick}
                 >
                   {item.label}
                 </Link>
@@ -59,4 +78,4 @@ const Navigation = () => {
   );
 };
 
-export default Navigation;
+export default NavigationPanel;

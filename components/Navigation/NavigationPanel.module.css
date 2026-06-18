@@ -2,16 +2,31 @@
   display: none;
 }
 
+.navigationMenu {
+  display: flex;
+  flex: 1;
+}
+
 .navigationList {
   display: flex;
+  width: 100%;
+}
+
+.navigationListHeader {
   align-items: center;
   justify-content: space-between;
-  width: 100%;
+}
+
+.navigationListMenu {
+  flex-direction: column;
+  padding: 42px 16px 16px;
+  flex: 1;
+  justify-content: flex-start;
 }
 
 .navigationLink {
   position: relative;
-  display: block;
+  display: inline-flex;
   padding: 16px 8px;
   font-weight: 500;
   font-size: 18px;
@@ -45,7 +60,7 @@
 }
 
 @media screen and (min-width: 1440px) {
-  .navigation {
+  .navigationHeader {
     display: flex;
     margin-right: 42px;
     flex: 1;

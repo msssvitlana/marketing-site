@@ -6,28 +6,36 @@ import styles from "./Dropdown.module.css";
 import Link from "next/link";
 import Icon from "../ui/Icon/Icon";
 import { withBlurClick } from "@/helper/utils";
-import { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 
 type DropdownProps = {
-  navItem: NavigationItem;
-  onClick: () => void;
-  onClose: () => void;
   isOpen: boolean;
   isSelected: boolean;
+
+  navItem: NavigationItem;
+
+  onClick: () => void;
+  onCloseDropedown: () => void;
+  onCloseMenu?: () => void;
 };
 
 const Dropdown = ({
-  navItem,
-  onClick,
   isOpen,
-  onClose,
   isSelected,
+
+  navItem,
+
+  onClick,
+  onCloseDropedown,
+
+  onCloseMenu,
 }: DropdownProps) => {
   const refDrop = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const handleClose = useCallback(() => {
-    onClose();
-  }, [onClose]);
+    onCloseDropedown();
+  }, [onCloseDropedown]);
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -61,6 +69,23 @@ const Dropdown = ({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isOpen, handleKeyDown, handleClickOutside]);
+
+  const handleClickLink = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    withBlurClick(e, onCloseDropedown);
+    onCloseMenu?.();
+  };
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+
+    if (isOpen) {
+      el.style.height = `${el.scrollHeight}px`;
+    } else {
+      el.style.height = "0px";
+    }
+  }, [isOpen]);
+
   return (
     <div className={styles.dropdown} ref={refDrop}>
       <Button
@@ -76,14 +101,18 @@ const Dropdown = ({
           name="arrow"
         />
       </Button>
-      <ul className={`${styles.dropdownList} ${isOpen ? styles.open : ""}`}>
+      <ul
+        ref={listRef}
+        className={`${styles.dropdownList} ${isOpen ? styles.open : ""}`}
+      >
+        {" "}
         {navItem.children?.map(({ id, label, link }) =>
           link ? (
             <li className={styles.dropdownItem} key={id}>
               <Link
                 className={styles.dropdownLink}
                 href={link}
-                onClick={(e) => withBlurClick(e, onClose)}
+                onClick={handleClickLink}
               >
                 {label}
               </Link>

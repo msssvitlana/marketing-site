@@ -1,4 +1,44 @@
 .menuModal {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  min-height: 100%;
+  min-height: 100vh;
+  padding: 0 0 42px;
+  background-color: var(--base-white);
+}
+
+.menuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  box-shadow: 0 4px 12px 0 rgba(19, 22, 39, 0.12);
+}
+
+.menuLogo {
+  fill: var(--base-danger);
+}
+
+.menuBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.menuBtn:hover,
+.menuBtn:focus {
+  color: var(--base-danger);
+  transform: scale(1.05);
+}
+
+.menuBtn:active {
+  color: var(--base-danger-darker);
+}
+
+.menuBtnIcon {
+  fill: currentColor;
 }
