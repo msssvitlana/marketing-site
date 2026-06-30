@@ -7,14 +7,12 @@ import Dropdown from "../Dropdown/Dropdown";
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import { withBlurClick } from "@/helper/utils";
-import { UiVariant } from "@/types/ui-variant";
 
 type NavigationPanelProps = {
-  variant: UiVariant;
   onClose?: () => void;
 };
 
-const NavigationPanel = ({ variant, onClose }: NavigationPanelProps) => {
+const NavigationPanel = ({ onClose }: NavigationPanelProps) => {
   const [openId, setOpenId] = useState<string | null>(null);
 
   const pathname = usePathname();
@@ -35,13 +33,8 @@ const NavigationPanel = ({ variant, onClose }: NavigationPanelProps) => {
   );
 
   return (
-    <nav
-      aria-label="Main Navigation"
-      className={`${styles.navigation} ${variant === "header" ? styles.navigationHeader : styles.navigationMenu}`}
-    >
-      <ul
-        className={`${styles.navigationList} ${variant === "header" ? styles.navigationListHeader : styles.navigationListMenu}`}
-      >
+    <nav aria-label="Main Navigation" className={styles.navigation}>
+      <ul className={styles.navigationList}>
         {navigation.map((item) => {
           const isSelected = pathname === item.link;
 

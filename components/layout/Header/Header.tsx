@@ -3,7 +3,7 @@
 import styles from "./Header.module.css";
 import NavigationPanel from "../../Navigation/NavigationPanel";
 import Modal from "../../Modal/Modal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Menu from "../../Menu/Menu";
 import Social from "../../Social/Social";
 import MenuToggleButton from "./MenuToggleButton";
@@ -16,23 +16,43 @@ const Header = () => {
   const openMenu = () => setIsOpenMenu(true);
   const closeMenu = () => setIsOpenMenu(false);
 
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1280px)");
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setIsOpenMenu(false);
+      }
+    };
+
+    media.addEventListener("change", handleChange);
+
+    return () => {
+      media.removeEventListener("change", handleChange);
+    };
+  }, []);
+
   return (
     <>
       <header className={styles.header}>
         <HeaderBar className={styles.headerMain}>
-          <NavigationPanel variant="header" />
+          <div className={styles.headerNavigationWrap}>
+            <NavigationPanel />
+          </div>
 
           <div className={styles.headerActions}>
-            <Social />
+            <div className={styles.headerActionsInner}>
+              <Social />
+            </div>
 
             <MenuToggleButton onClick={openMenu} />
 
-            <PhoneLink phone="+380673327701" className={styles.phoneNumber} />
+            <PhoneLink phone="+380673327701" className={styles.headerPhone} />
           </div>
         </HeaderBar>
       </header>
       <Modal isOpen={isOpenMenu} onClose={closeMenu}>
-        <Menu onClose={closeMenu} />
+        <Menu onClose={closeMenu} isOpen={isOpenMenu} />
       </Modal>
     </>
   );

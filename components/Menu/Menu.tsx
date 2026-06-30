@@ -1,3 +1,4 @@
+import React from "react";
 import HeaderBar from "../layout/Header/HeaderBar";
 import NavigationPanel from "../Navigation/NavigationPanel";
 import Social from "../Social/Social";
@@ -7,20 +8,33 @@ import MenuCloseButton from "./MenuCloseButton";
 
 type MenuProps = {
   onClose: () => void;
+  isOpen: boolean;
 };
 
-const Menu = ({ onClose }: MenuProps) => {
+const Menu = ({ onClose, isOpen }: MenuProps) => {
+  const closeMenu = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) onClose();
+  };
+
   return (
-    <div className={styles.menuModal}>
-      <HeaderBar className={styles.menuHeader}>
-        <MenuCloseButton onCloseMenu={onClose} />
-      </HeaderBar>
+    <div onClick={closeMenu} className={styles.menu}>
+      <div className={styles.menuHeaderWrap}>
+        <HeaderBar className={styles.menuHeader}>
+          <div className={styles.menuHeaderInner}>
+            <Social />
+          </div>
+          <MenuCloseButton onCloseMenu={onClose} />
+        </HeaderBar>
+      </div>
 
-      <NavigationPanel variant="menu" onClose={onClose} />
-      <div className={styles.menuActions}>
-        <PhoneLink phone="+380673327701"/>
-
-        <Social />
+      <div className={`${styles.menuBody} ${isOpen ? styles.open : ""}`}>
+        <NavigationPanel onClose={onClose} />
+        <div className={styles.menuActions}>
+          <PhoneLink phone="+380673327701" className={styles.phoneNumber} />
+          <div className={styles.menuActionsInner}>
+            <Social />
+          </div>
+        </div>
       </div>
     </div>
   );

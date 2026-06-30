@@ -1,9 +1,13 @@
-.menuModal {
+.menu {
   display: flex;
   flex-direction: column;
+  height: 100dvh;
+}
+
+.menuHeaderWrap {
+  position: relative;
   width: 100%;
-  min-height: 100vh;
-  padding: 0 0 42px;
+  box-shadow: 0 4px 12px 0 rgba(19, 22, 39, 0.12);
   background-color: var(--base-white);
 }
 
@@ -12,11 +16,32 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px;
-  box-shadow: 0 4px 12px 0 rgba(19, 22, 39, 0.12);
 }
 
-.menuLogo {
-  fill: var(--base-danger);
+.menuHeaderInner {
+  display: none;
+}
+
+.menuBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--base-white);
+  padding: 42px 16px;
+  gap: 16px;
+
+  min-height: 0;
+  overflow-y: auto;
+
+  box-shadow: 0 4px 12px 0 rgba(19, 22, 39, 0.12);
+
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.menuBody.open {
+  transform: translateY(0);
 }
 
 .menuBtn {
@@ -41,4 +66,36 @@
 
 .menuBtnIcon {
   fill: currentColor;
+}
+
+.menuActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media screen and (min-width: 768px) {
+  .menuHeaderWrap {
+    margin-bottom: 10px;
+  }
+
+  .menuHeader {
+    padding: 16px 32px;
+  }
+
+  .menuHeaderInner {
+    display: flex;
+    margin-left: auto;
+    margin-right: 24px;
+  }
+
+  .menuBody {
+    width: 470px;
+    margin-left: auto;
+    padding: 42px 32px;
+  }
+
+  .menuActionsInner {
+    display: none;
+  }
 }

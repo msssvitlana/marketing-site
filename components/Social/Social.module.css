@@ -1,5 +1,7 @@
 .socialList {
-  display: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .socialLink {
@@ -8,7 +10,9 @@
   justify-content: center;
   padding: 12px;
   color: var(--base-ink);
-  transition: color 0.3s ease, transform 0.3s ease;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .socialIcon {
@@ -23,19 +27,4 @@
 
 .socialLink:active {
   color: var(--base-danger-darker);
-}
-
-@media screen and (min-width: 768px) {
-  .socialList {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-right: 24px;
-  }
-}
-
-@media screen and (min-width: 1440px) {
-  .socialList {
-    margin-right: 32px;
-  }
 }

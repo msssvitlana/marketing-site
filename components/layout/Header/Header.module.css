@@ -1,5 +1,3 @@
-/* components/Header/Header.module.css */
-
 .header {
   padding: 16px;
   position: relative;
@@ -12,6 +10,10 @@
   justify-content: space-between;
 }
 
+.headerNavigationWrap {
+  display: none;
+}
+
 .logoLink {
   display: flex;
   align-items: center;
@@ -22,13 +24,17 @@
   fill: var(--base-danger);
 }
 
-.phoneNumber {
+.headerPhone {
   display: none;
 }
 
 .headerActions {
   display: flex;
   align-items: center;
+}
+
+.headerActionsInner {
+  display: none;
 }
 
 .headerMenuBtn {
@@ -48,6 +54,11 @@
   .header {
     padding: 16px 32px;
   }
+
+  .headerActionsInner {
+    display: flex;
+    margin-right: 24px;
+  }
 }
 
 @media screen and (min-width: 1440px) {
@@ -55,30 +66,23 @@
     padding: 16px 60px;
   }
 
+  .headerNavigationWrap {
+    display: flex;
+    flex: 1;
+    margin-right: 42px;
+  }
+
   .logoLink {
     margin-right: 42px;
   }
 
-  .phoneNumber {
-    display: block;
-    font-weight: 500;
-    font-size: 18px;
-    transition:
-      color 0.3s ease,
-      transform 0.3s ease;
-  }
-
-  .phoneNumber:hover,
-  .phoneNumber:focus {
-    color: var(--base-danger);
-    transform: scale(1.05);
-  }
-
-  .phoneNumber:active {
-    color: var(--base-danger-darker);
-  }
-
   .headerMenuBtn {
     display: none;
+  }
+
+  .headerPhone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }

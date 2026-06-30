@@ -3,9 +3,11 @@
   inset: 0;
   z-index: 9999;
   background-color: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
 
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition:
     opacity 0.3s ease-in-out,
     visibility 0.3s ease-in-out;
@@ -14,20 +16,5 @@
 .backdrop.open {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
-
-.modalWrap {
-  width: 100%;
-  height: 100%;
-  background-color: #ffffff;
-  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
-
-  transform: translateY(-100%);
-  transition: transform 0.3s ease-in-out;
-}
-
-.backdrop.open .modalWrap {
-  transform: translateY(0);
-}
-
-

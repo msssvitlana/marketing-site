@@ -31,7 +31,7 @@ const Modal = ({ children, isOpen, onClose }: ModalProps) => {
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  // if (!isOpen) return null;
   if (typeof window === "undefined") return null;
 
   return createPortal(
@@ -39,8 +39,7 @@ const Modal = ({ children, isOpen, onClose }: ModalProps) => {
       className={`${styles.backdrop} ${isOpen ? styles.open : ""}`}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className={styles.modalWrap}>{children}</div>
-      
+      {children}
     </div>,
     document.body,
   );
