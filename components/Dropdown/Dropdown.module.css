@@ -52,37 +52,6 @@
   background-color: var(--base-danger);
 }
 
-/* .dropdownList {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  gap: 8px;
-
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  min-width: 100%;
-  max-width: 400px;
-
-  background-color: var(--base-white);
-  border-radius: 2px;
-  box-shadow: 0 4px 12px 0 rgba(19, 22, 39, 0.12);
-
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-
-  transform: translatey(-10px);
-
-  transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease,
-    transform 0.3s ease;
-
-  z-index: 1000;
-} */
-
 .dropdownList {
   display: flex;
   flex-direction: column;
@@ -104,8 +73,6 @@
 
 .open {
   opacity: 1;
-  /* pointer-events: auto;
-  visibility: visible; */
   transform: translatey(0);
 }
 
@@ -147,5 +114,19 @@
   color: var(--base-danger-darker);
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 1440px) {
+  .dropdownList {
+    position: absolute;
+    top: 135%;
+    left: 0;
+    width: 100%;
+    min-width: max-content;
+    max-width: 400px;
+
+    background-color: var(--base-white);
+    border-radius: 2px;
+    box-shadow: 0 4px 12px 0 rgba(19, 22, 39, 0.12);
+
+    z-index: 1000;
+  }
 }
