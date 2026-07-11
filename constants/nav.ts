@@ -45,6 +45,11 @@ const navChildrenPortfolio: NavigationItem[] = [
   ...createNavChildren("/portfolio", serviceCategories),
 ];
 
+export const navService: NavigationItem[] = createNavChildren(
+  "/services",
+  serviceCategories,
+);
+
 export const navigation: NavigationItem[] = [
   {
     id: "home",
@@ -65,6 +70,34 @@ export const navigation: NavigationItem[] = [
     id: "portfolio",
     label: "Портфоліо",
     children: navChildrenPortfolio,
+  },
+  {
+    id: "contacts",
+    label: "Контакти",
+    link: "/contacts",
+  },
+];
+
+export const footerNavigation: NavigationItem[] = [
+  {
+    id: "home",
+    label: "Головна",
+    link: "/",
+  },
+  {
+    id: "about",
+    label: "Про компанію",
+    link: "/about",
+  },
+  {
+    id: "services",
+    label: "Послуги",
+    link: "/services",
+  },
+  {
+    id: "portfolio",
+    label: "Портфоліо",
+    link: "/portfolio",
   },
   {
     id: "contacts",

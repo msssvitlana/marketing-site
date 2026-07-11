@@ -1,20 +1,23 @@
 import { socials } from "@/constants/social";
 import styles from "./Social.module.css";
 import Icon from "../ui/Icon/Icon";
-import { withBlurClick } from "@/helper/utils";
 
-const Social = () => {
+type SocialLinksProps = {
+  listClassName?: string;
+  linkClassName?: string;
+};
+
+const SocialLinks = ({ listClassName, linkClassName }: SocialLinksProps) => {
   return (
-    <ul className={styles.socialList}>
+    <ul className={`${styles.socialList} ${listClassName ?? ""}`}>
       {socials.map(({ id, href, label, icon }) => (
         <li className={styles.socialItem} key={id}>
           <a
-            className={styles.socialLink}
+            className={`${styles.socialLink} ${linkClassName ?? ""}`}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            onClick={(e) => withBlurClick(e)}
           >
             <Icon
               className={styles.socialIcon}
@@ -29,4 +32,4 @@ const Social = () => {
   );
 };
 
-export default Social;
+export default SocialLinks;

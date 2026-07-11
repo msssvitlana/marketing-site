@@ -3,7 +3,7 @@ import { Montserrat, Montserrat_Alternates } from "next/font/google";
 import "modern-normalize/modern-normalize.css";
 import "./globals.css";
 import Header from "@/components/layout/Header/Header";
-import Footer from "@/components/Footer/Footer";
+import Footer from "@/components/layout/Footer/Footer";
 
 const montserratSans = Montserrat({
   variable: "--font-sans",

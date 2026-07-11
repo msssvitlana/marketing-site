@@ -1,0 +1,170 @@
+.footer {
+  background-color: var(--base-dark);
+
+  padding: 72px 0 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  margin-bottom: 72px;
+}
+
+.brandLogo {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+
+  margin-bottom: 36px;
+}
+
+.brandLogoIcon {
+  fill: var(--base-white);
+}
+
+.brandDescription {
+  color: var(--base-white);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.footerSection {
+  margin-bottom: 32px;
+}
+
+.footerTitle {
+  color: var(--base-white);
+
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.footerList {
+  display: flex;
+  flex-direction: column;
+  max-width: 248px;
+}
+
+.footerLink {
+  display: inline-flex;
+}
+
+.footerLink,
+.footerText,
+.contactsText {
+  padding: 12px 8px 12px 0;
+}
+
+.footerTextBase {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--base-white);
+}
+
+.contactsSection {
+  margin-bottom: 56px;
+}
+
+.contactsList {
+  margin-bottom: 24px;
+}
+
+.phone .contactsIcon {
+  stroke: currentColor;
+}
+
+.email .contactsIcon,
+.address .contactsIcon {
+  fill: currentColor;
+}
+
+.contactsLink {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contactsLink,
+.footerLink,
+.contactsSocialLink,
+.footerBottomLink {
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.contactsLink:hover,
+.contactsLink:focus-visible,
+.footerLink:hover,
+.footerLink:focus-visible,
+.contactsSocialLink:hover,
+.contactsSocialLink:focus-visible,
+.footerBottomLink:hover,
+.footerBottomLink:focus-visible {
+  color: var(--base-danger-dark);
+  transform: scale(1.02);
+}
+
+.contactsLink:active,
+.contactsSocialLink:active,
+.footerLink:active,
+.footerBottomLink:active {
+  color: var(--base-danger);
+}
+
+.contactsSocialWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contactsSocialList {
+  gap: 24px;
+}
+
+.contactsSocialLink {
+  color: var(--base-white);
+}
+
+.footerBottom {
+  position: relative;
+  padding: 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.footerBottom::before {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 1px;
+  background-color: var(--base-white);
+
+  top: 0;
+  left: 0;
+}
+
+.footerBottomLink {
+  display: inline-flex;
+
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+
+.footerBottomText,
+.footerBottomLink {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--base-white);
+}
