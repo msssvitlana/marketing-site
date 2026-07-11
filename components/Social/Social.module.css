@@ -20,7 +20,7 @@
 }
 
 .socialLink:hover,
-.socialLink:focus {
+.socialLink:focus-visible {
   color: var(--base-danger);
   transform: scale(1.05);
 }

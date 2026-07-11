@@ -1,7 +1,7 @@
 import React from "react";
 import HeaderBar from "../layout/Header/HeaderBar";
 import NavigationPanel from "../Navigation/NavigationPanel";
-import Social from "../Social/Social";
+import SocialLinks from "../Social/Social";
 import PhoneLink from "../ui/PhoneLink/PhoneLink";
 import styles from "./Menu.module.css";
 import MenuCloseButton from "./MenuCloseButton";
@@ -21,7 +21,7 @@ const Menu = ({ onClose, isOpen }: MenuProps) => {
       <div className={styles.menuHeaderWrap}>
         <HeaderBar className={styles.menuHeader}>
           <div className={styles.menuHeaderInner}>
-            <Social />
+            <SocialLinks />
           </div>
           <MenuCloseButton onCloseMenu={onClose} />
         </HeaderBar>
@@ -32,7 +32,7 @@ const Menu = ({ onClose, isOpen }: MenuProps) => {
         <div className={styles.menuActions}>
           <PhoneLink phone="+380673327701" className={styles.phoneNumber} />
           <div className={styles.menuActionsInner}>
-            <Social />
+            <SocialLinks />
           </div>
         </div>
       </div>

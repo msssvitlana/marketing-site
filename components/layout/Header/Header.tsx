@@ -5,7 +5,7 @@ import NavigationPanel from "../../Navigation/NavigationPanel";
 import Modal from "../../Modal/Modal";
 import { useEffect, useState } from "react";
 import Menu from "../../Menu/Menu";
-import Social from "../../Social/Social";
+import SocialLinks from "../../Social/Social";
 import MenuToggleButton from "./MenuToggleButton";
 import PhoneLink from "@/components/ui/PhoneLink/PhoneLink";
 import HeaderBar from "./HeaderBar";
@@ -42,7 +42,7 @@ const Header = () => {
 
           <div className={styles.headerActions}>
             <div className={styles.headerActionsInner}>
-              <Social />
+              <SocialLinks />
             </div>
 
             <MenuToggleButton onClick={openMenu} />
