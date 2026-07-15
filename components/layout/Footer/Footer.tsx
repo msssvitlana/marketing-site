@@ -10,28 +10,32 @@ import FooterBottom from "./FooterBottom";
 const Footer = () => {
   return (
     <footer className={styles.footer}>
-      <div className="container">
-        <div className={styles.content}>
-          <section className={styles.brand}>
-            <Logo
-              width={180}
-              height={84}
-              className={styles.brandLogo}
-              iconClassName={styles.brandLogoIcon}
-            />
-            <p className={styles.brandDescription}>
-              Рекламні рішення будь-якої складності.
-            </p>
-            <p className={styles.brandDescription}>
-              Від дизайну до реалізації масштабних рекламних конструкцій.
-            </p>
-          </section>
-          <FooterServices items={navService} />
-          <FooterNavigation items={footerNavigation} />
-          <FooterContacts items={contacts} />
+      <div className={styles.footerBackground}>
+        <div className="container">
+          <div className={styles.content}>
+            <section className={styles.brand}>
+              <Logo
+                width={180}
+                height={84}
+                className={styles.brandLogo}
+                iconClassName={styles.brandLogoIcon}
+              />
+              <p className={styles.brandDescription}>
+                <span>Рекламні рішення будь-якої складності.</span>
+
+                <span>
+                  Від дизайну до реалізації масштабних рекламних конструкцій.
+                </span>
+              </p>
+            </section>
+            <FooterServices items={navService} />
+            <FooterNavigation items={footerNavigation} />
+            <FooterContacts items={contacts} />
+          </div>
         </div>
+
+        <FooterBottom />
       </div>
-      <FooterBottom />
     </footer>
   );
 };

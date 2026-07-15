@@ -8,7 +8,7 @@ type FooterServicesProps = {
 
 const FooterServices = ({ items }: FooterServicesProps) => {
   return (
-    <section className={styles.footerSection}>
+    <section className={`${styles.footerSection} ${styles.footerServices}`}>
       <h2 className={styles.footerTitle}>Послуги</h2>
       <ul className={styles.footerList}>
         {items.map(({ id, label, link }) => (
