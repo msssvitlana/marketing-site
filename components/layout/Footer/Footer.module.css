@@ -1,8 +1,14 @@
 .footer {
+  position: relative;
+}
+
+.footerBackground {
   background-color: var(--base-dark);
 
-  padding: 72px 0 0;
+  padding-top: 72px;
 }
+
+/* ===== Layout ===== */
 
 .content {
   display: flex;
@@ -13,60 +19,14 @@
   margin-bottom: 72px;
 }
 
-.brandLogo {
-  display: block;
-  width: fit-content;
-  margin-inline: auto;
-
-  margin-bottom: 36px;
-}
-
-.brandLogoIcon {
-  fill: var(--base-white);
-}
-
-.brandDescription {
-  color: var(--base-white);
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.6;
-  text-align: center;
-}
-
 .footerSection {
   margin-bottom: 32px;
-}
-
-.footerTitle {
-  color: var(--base-white);
-
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 1.5;
-  margin-bottom: 8px;
 }
 
 .footerList {
   display: flex;
   flex-direction: column;
   max-width: 248px;
-}
-
-.footerLink {
-  display: inline-flex;
-}
-
-.footerLink,
-.footerText,
-.contactsText {
-  padding: 12px 8px 12px 0;
-}
-
-.footerTextBase {
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--base-white);
 }
 
 .contactsSection {
@@ -77,6 +37,116 @@
   margin-bottom: 24px;
 }
 
+.contactsLink {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contactsSocialWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contactsSocialList {
+  gap: 24px;
+}
+
+.footerBottom {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+  padding: 24px 16px;
+}
+
+.footerBottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background-color: var(--base-white);
+}
+
+/* ===== Logo ===== */
+
+.brandLogo {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  margin-bottom: 36px;
+}
+
+.brandLogoIcon {
+  fill: var(--base-white);
+}
+
+/* ===== Typography ===== */
+
+.brandDescription {
+  display: flex;
+  flex-direction: column;
+
+  color: var(--base-white);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.footerTitle {
+  margin-bottom: 8px;
+
+  color: var(--base-white);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.footerTextBase {
+  color: var(--base-white);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.footerBottomText,
+.footerBottomLink {
+  color: var(--base-white);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ===== Links ===== */
+
+.footerLink {
+  display: inline-flex;
+}
+
+.footerBottomLink {
+  display: inline-flex;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+
+.footerLink,
+.footerText,
+.contactsText {
+  padding: 12px 8px 12px 0;
+}
+
+/* ===== Icons ===== */
+
 .phone .contactsIcon {
   stroke: currentColor;
 }
@@ -86,10 +156,10 @@
   fill: currentColor;
 }
 
-.contactsLink {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+/* ===== States ===== */
+
+.contactsSocialLink {
+  color: var(--base-white);
 }
 
 .contactsLink,
@@ -120,51 +190,82 @@
   color: var(--base-danger);
 }
 
-.contactsSocialWrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* ===== Responsive ===== */
+
+@media screen and (min-width: 768px) {
+  .footer {
+    padding-top: 68px;
+  }
+
+  .footerBackground {
+    padding-top: 0;
+  }
+
+  .footer::before {
+    content: "";
+    position: absolute;
+    transform: translateY(1px);
+    inset: 0 0 auto;
+
+    height: 68px;
+    background: var(--base-dark);
+
+    clip-path: polygon(0 100%, 12% 0, 88% 0, 100% 100%);
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 72px 24px;
+
+    grid-template-areas:
+      "brand contacts"
+      "services navigation";
+
+    margin-bottom: 56px;
+  }
+
+  .brand {
+    grid-area: brand;
+  }
+
+  .contactsSection {
+    grid-area: contacts;
+  }
+
+  .footerServices {
+    grid-area: services;
+  }
+
+  .footerNavigation {
+    grid-area: navigation;
+  }
+
+  .brand,
+  .contactsSection,
+  .footerSection {
+    margin-bottom: 0;
+  }
+
+  .brandDescription {
+    display: block;
+  }
+
+  .contactsSocialWrap {
+    justify-content: flex-start;
+  }
 }
 
-.contactsSocialList {
-  gap: 24px;
-}
+@media screen and (min-width: 1440px) {
+  .content {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    grid-template-areas: "brand navigation services contacts";
+  }
 
-.contactsSocialLink {
-  color: var(--base-white);
-}
-
-.footerBottom {
-  position: relative;
-  padding: 24px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-}
-
-.footerBottom::before {
-  position: absolute;
-  content: "";
-  width: 100%;
-  height: 1px;
-  background-color: var(--base-white);
-
-  top: 0;
-  left: 0;
-}
-
-.footerBottomLink {
-  display: inline-flex;
-
-  text-decoration: underline;
-  text-decoration-skip-ink: none;
-}
-
-.footerBottomText,
-.footerBottomLink {
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--base-white);
+  .brandDescription {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
 }

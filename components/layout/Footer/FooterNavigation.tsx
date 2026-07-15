@@ -8,7 +8,7 @@ type FooterNavigationProps = {
 
 const FooterNavigation = ({ items }: FooterNavigationProps) => {
   return (
-    <section className={styles.footerSection}>
+    <section className={`${styles.footerSection} ${styles.footerNavigation}`}>
       <h2 className={styles.footerTitle}>Навігація</h2>
       <ul className={styles.footerList}>
         {items.map(({ id, label, link }) => (
