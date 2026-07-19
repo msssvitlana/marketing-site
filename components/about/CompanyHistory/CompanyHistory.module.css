@@ -1,0 +1,121 @@
+/* ===== Layout ===== */
+
+.historySection {
+  position: relative;
+
+  padding-block: 92px;
+
+  background-color: var(--base-light);
+}
+
+.historyDecor {
+  display: none;
+}
+
+.historyWrap {
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+.historyTextWrap {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.historyImage {
+  width: 100%;
+  aspect-ratio: 343 / 234;
+
+  background-color: var(--base-neutral);
+  box-shadow: 0 6px 16px -2px rgba(19, 22, 39, 0.08);
+}
+
+/* ===== Typography ===== */
+
+.historyTitle {
+  margin-bottom: 24px;
+
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.historyText {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.historyTextExtra {
+  display: none;
+}
+
+.historyLink {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  padding: 18px 24px 18px 0;
+
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--base-danger);
+}
+
+.historyLinkIcon {
+  fill: currentColor;
+}
+
+/* ===== Responsive ===== */
+
+@media screen and (min-width: 768px) {
+  .historyDecor {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: block;
+
+    width: 22px;
+    height: 100%;
+
+    background: url("/images/about/about_decor_left_tabl.svg") top center /
+      cover no-repeat;
+  }
+
+  .historyTitle {
+    font-weight: 500;
+    font-size: 38px;
+  }
+
+  .historyTextExtra {
+    display: block;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .historyDecor {
+    width: 43px;
+
+    background: url("/images/about/about_decor_left_desc.svg") top center /
+      cover no-repeat;
+  }
+
+  .historyWrap {
+    flex-direction: row;
+    align-items: center;
+
+    gap: 24px;
+  }
+
+  .historyContent,
+  .historyImage {
+    flex: 1;
+  }
+}

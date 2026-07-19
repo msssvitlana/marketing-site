@@ -70,6 +70,10 @@ button {
   cursor: pointer;
 }
 
+.accent {
+  color: var(--base-danger);
+}
+
 .container {
   width: 100%;
   max-width: 375px;
