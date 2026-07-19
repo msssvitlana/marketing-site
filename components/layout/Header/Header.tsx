@@ -1,14 +1,18 @@
 "use client";
 
-import styles from "./Header.module.css";
+import { useEffect, useState } from "react";
+
+import { COMPANY_PHONE } from "@/constants/company";
+import PhoneLink from "@/components/ui/PhoneLink/PhoneLink";
+
+import HeaderBar from "./HeaderBar";
+import MenuToggleButton from "./MenuToggleButton";
 import NavigationPanel from "../../Navigation/NavigationPanel";
 import Modal from "../../Modal/Modal";
-import { useEffect, useState } from "react";
 import Menu from "../../Menu/Menu";
 import SocialLinks from "../../Social/Social";
-import MenuToggleButton from "./MenuToggleButton";
-import PhoneLink from "@/components/ui/PhoneLink/PhoneLink";
-import HeaderBar from "./HeaderBar";
+
+import styles from "./Header.module.css";
 
 const Header = () => {
   const [isOpenMenu, setIsOpenMenu] = useState(false);
@@ -47,7 +51,7 @@ const Header = () => {
 
             <MenuToggleButton onClick={openMenu} />
 
-            <PhoneLink phone="+380673327701" className={styles.headerPhone} />
+            <PhoneLink phone={COMPANY_PHONE} className={styles.headerPhone} />
           </div>
         </HeaderBar>
       </header>

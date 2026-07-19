@@ -1,0 +1,117 @@
+/* ===== Layout ===== */
+
+.advantagesSection {
+  position: relative;
+
+  padding-block: 92px;
+
+  background-color: var(--base-light);
+}
+
+.advantagesDecor {
+  display: none;
+}
+
+.advantagesWrap {
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+.advantagesList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-bottom: 36px;
+}
+
+.advantagesItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ===== Typography ===== */
+
+.advantagesTitle {
+  margin-bottom: 24px;
+
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+/* ===== Components ===== */
+
+.advantagesLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 16px 24px 16px 0;
+  border-radius: 2px;
+
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--base-danger);
+}
+
+.advantagesLinkIcon {
+  fill: currentColor;
+}
+
+.advantagesImageWrap {
+  width: 100%;
+  aspect-ratio: 343 / 234;
+
+  background-color: var(--base-neutral);
+  box-shadow: 0 6px 16px -2px rgba(19, 22, 39, 0.08);
+}
+
+/* ===== Responsive ===== */
+
+@media screen and (min-width: 768px) {
+  .advantagesDecor {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    display: block;
+
+    width: 22px;
+    height: 100%;
+
+    background: url("/images/about/decor_right_tabl.svg") top center / cover
+      no-repeat;
+  }
+
+  .advantagesWrap {
+    flex-direction: column-reverse;
+  }
+
+  .advantagesTitle {
+    font-weight: 500;
+    font-size: 38px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .advantagesDecor {
+    width: 43px;
+
+    background: url("/images/about/decor_right_desc.svg") top center / cover
+      no-repeat;
+  }
+
+  .advantagesWrap {
+    flex-direction: row-reverse;
+  }
+
+  .advantagesContent,
+  .advantagesImageWrap {
+    flex: 1;
+  }
+}

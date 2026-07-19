@@ -1,0 +1,99 @@
+/* ===== Layout ===== */
+
+.principlesSection {
+  padding-block: 92px;
+}
+
+.principlesList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+.principlesItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 24px;
+}
+
+.principlesItemInner {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+/* ===== Typography ===== */
+
+.baseTypography {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.principlesTitle {
+  margin-bottom: 16px;
+
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.3;
+
+  text-align: center;
+}
+
+.principlesDescription {
+  margin-bottom: 56px;
+
+  text-align: center;
+}
+
+.principlesItemSubtitle {
+  font-weight: 500;
+  font-size: 22px;
+
+  text-align: center;
+}
+
+.principlesItemDescription {
+  text-align: center;
+}
+
+/* ===== Icon ===== */
+
+.principlesItemIcon {
+  fill: var(--base-danger);
+}
+
+/* ===== Responsive ===== */
+
+@media screen and (min-width: 768px) {
+  .principlesTitle {
+    font-weight: 500;
+    font-size: 38px;
+  }
+
+  .principlesList {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    gap: 24px 20px;
+  }
+
+  .principlesItem {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .principlesList {
+    column-gap: 24px;
+  }
+
+  .principlesItem {
+    flex-basis: calc((100% - 72px) / 4);
+  }
+}
