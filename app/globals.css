@@ -5,6 +5,7 @@
 
   /* Neutral support colors */
   --base-neutral: #c2c4cc;
+  --base-neutral-light: #d0d0d4;
   --base-overlay: rgba(19, 22, 39, 0.5);
 
   /* Primary dark tones */
@@ -245,4 +246,21 @@ button {
 }
 
 .linkDefault {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.linkDefault:hover,
+.linkDefault:focus-visible {
+  color: var(--base-danger);
+  transform: scale(1.02);
+}
+
+.linkDefault:active {
+  color: var(--base-danger-darker);
 }

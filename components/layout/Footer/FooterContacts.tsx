@@ -1,4 +1,4 @@
-import SocialLinks from "@/components/Social/Social";
+import SocialLinks from "@/components/SocialLinks/SocialLinks";
 import styles from "./Footer.module.css";
 import { Contact } from "@/types/contacts";
 import Icon from "@/components/ui/Icon/Icon";

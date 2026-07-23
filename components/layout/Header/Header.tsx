@@ -10,7 +10,7 @@ import MenuToggleButton from "./MenuToggleButton";
 import NavigationPanel from "../../Navigation/NavigationPanel";
 import Modal from "../../Modal/Modal";
 import Menu from "../../Menu/Menu";
-import SocialLinks from "../../Social/Social";
+import SocialLinks from "../../SocialLinks/SocialLinks";
 
 import styles from "./Header.module.css";
 
