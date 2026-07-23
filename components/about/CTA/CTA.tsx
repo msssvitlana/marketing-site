@@ -4,16 +4,19 @@ import { COMPANY_PHONE } from "@/constants/company";
 
 const CTA = () => {
   return (
-    <section className={styles.ctaSection}>
+    <section className="sectionLast">
       <div className="container">
         <div className={styles.ctaWrap}>
-          <h2 className={styles.ctaTitle}>
+          <h2 className={`sectionTitle ${styles.ctaTitle}`}>
             Втілимо вашу ідею <span className="accent">разом</span>
           </h2>
-          <p className={styles.ctaDescription}>
+          <p className={`sectionDescription ${styles.ctaDescription}`}>
             Зв&apos;яжіться з нами, щоб обговорити ваш проєкт.
           </p>
-          <PhoneLink phone={COMPANY_PHONE} className={styles.ctaPhone}>
+          <PhoneLink
+            className={`buttonPrimary ${styles.ctaPhone}`}
+            phone={COMPANY_PHONE}
+          >
             Зателефонувати
           </PhoneLink>
         </div>

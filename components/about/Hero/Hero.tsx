@@ -1,22 +1,26 @@
-import Link from "next/link";
+import PhoneLink from "@/components/ui/PhoneLink/PhoneLink";
 import styles from "./Hero.module.css";
+import { COMPANY_PHONE } from "@/constants/company";
 
 const Hero = () => {
   return (
-    <section className={styles.heroSection}>
+    <section className={`sectionBase ${styles.heroSection}`}>
       <div className="container">
-        <p className={styles.heroEyebrow}>Про компанію</p>
-        <h1 className={styles.heroTitle}>
-          <span className="accent">Експерти</span> у сфері реклами та
-          візуальних рішень
+        <p className={`heroEyebrow ${styles.heroEyebrow}`}>Про компанію</p>
+        <h1 className={`heroTitle ${styles.heroTitle}`}>
+          <span className="accent">Експерти</span> у сфері реклами та візуальних
+          рішень
         </h1>
-        <p className={styles.heroDescription}>
+        <p className={`heroDescription ${styles.heroDescription}`}>
           Команда, яка допомагає бізнесу ефективно презентувати себе через
           продумані та якісно реалізовані рішення.
         </p>
-        <Link href="/contacts" className={styles.heroLink}>
+        <PhoneLink
+          className={`buttonPrimary ${styles.heroPhone}`}
+          phone={COMPANY_PHONE}
+        >
           Зателефонувати
-        </Link>
+        </PhoneLink>
       </div>
     </section>
   );

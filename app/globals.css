@@ -17,6 +17,10 @@
   --base-danger-darker: #96211a;
 }
 
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
 html,
 body {
   min-height: 100%;
@@ -27,24 +31,14 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
-
   overflow-x: hidden;
+
+  font-family: var(--font-sans);
   color: var(--base-ink);
   background-color: var(--base-white);
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-:focus-visible {
-  outline: 2px solid var(--base-dark);
-  outline-offset: 2px;
-}
-
-::selection {
-  background: var(--base-dark);
-  color: var(--base-white);
 }
 
 * {
@@ -64,15 +58,26 @@ ul {
 
 button {
   font-family: inherit;
+  color: inherit;
+
   background-color: transparent;
   border: none;
-  color: inherit;
   cursor: pointer;
 }
 
-.accent {
-  color: var(--base-danger);
+:focus-visible {
+  outline: 2px solid var(--base-dark);
+  outline-offset: 2px;
 }
+
+::selection {
+  color: var(--base-white);
+  background: var(--base-dark);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
 
 .container {
   width: 100%;
@@ -81,16 +86,163 @@ button {
   margin-inline: auto;
 }
 
+.sectionBase {
+  padding-block: 92px;
+}
+
+.sectionLast {
+  padding-block: 72px;
+}
+
 @media screen and (min-width: 768px) {
   .container {
-    padding-inline: 32px;
     max-width: 1024px;
+    padding-inline: 32px;
+  }
+
+  .sectionLast {
+    padding-block: 92px 102px;
   }
 }
 
 @media screen and (min-width: 1440px) {
   .container {
-    padding-inline: 60px;
     max-width: 1680px;
+    padding-inline: 60px;
   }
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+.accent {
+  color: var(--base-danger);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.sectionDescription {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media screen and (min-width: 768px) {
+  .sectionTitle {
+    font-weight: 500;
+    font-size: 38px;
+  }
+}
+
+/* ===== Hero ===== */
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+.heroDescription {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.heroEyebrow {
+  position: relative;
+
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.heroEyebrow::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  content: "";
+
+  width: 1px;
+  height: 100%;
+
+  background-color: var(--base-dark);
+}
+
+@media screen and (min-width: 768px) {
+  .heroTitle {
+    font-size: 58px;
+    line-height: 1.29;
+  }
+
+  .heroDescription {
+    font-size: 24px;
+    line-height: 1.5;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .heroTitle {
+    font-size: 70px;
+    line-height: 1.07;
+  }
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+.buttonPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px 24px;
+  border-radius: 2px;
+
+  color: var(--base-white);
+  background-color: var(--base-danger);
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.buttonPrimary:hover,
+.buttonPrimary:focus-visible {
+  background-color: var(--base-danger-dark);
+  transform: scale(1.02);
+}
+
+.buttonPrimary:active {
+  background-color: var(--base-danger-darker);
+}
+
+.linkAccent {
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--base-danger);
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.linkAccent:hover,
+.linkAccent:focus-visible {
+  color: var(--base-danger-dark);
+  transform: scale(1.02);
+}
+
+.linkAccent:active {
+  color: var(--base-danger-darker);
+}
+
+.linkDefault {
 }

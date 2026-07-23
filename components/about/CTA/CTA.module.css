@@ -1,9 +1,5 @@
 /* ===== Layout ===== */
 
-.ctaSection {
-  padding-block: 72px;
-}
-
 .ctaWrap {
   display: flex;
   flex-direction: column;
@@ -17,19 +13,7 @@
 }
 
 .ctaPhone {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
   width: 100%;
-  padding: 16px 24px;
-  border-radius: 2px;
-
-  font-weight: 500;
-  font-size: 18px;
-
-  background-color: var(--base-danger);
-  color: var(--base-white);
 }
 
 /* ===== Typography ===== */
@@ -37,20 +21,11 @@
 .ctaTitle {
   margin-bottom: 24px;
 
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 26px;
-  line-height: 1.3;
-
   text-align: center;
 }
 
 .ctaDescription {
   margin-bottom: 36px;
-
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.6;
 
   text-align: center;
 }
@@ -58,16 +33,6 @@
 /* ===== Responsive ===== */
 
 @media screen and (min-width: 768px) {
-  .ctaSection {
-    padding-top: 92px;
-    padding-bottom: 102px;
-  }
-
-  .ctaTitle {
-    font-weight: 500;
-    font-size: 38px;
-  }
-
   .ctaPhone {
     width: 373px;
   }
