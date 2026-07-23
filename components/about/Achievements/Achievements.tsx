@@ -7,12 +7,12 @@ type AchievementsProps = {
 
 const Achievements = ({ items }: AchievementsProps) => {
   return (
-    <section className={styles.achievementsSection}>
+    <section className="sectionBase">
       <div className="container">
-        <h2 className={styles.achievementsTitle}>
+        <h2 className={`sectionTitle ${styles.achievementsTitle}`}>
           Наші <span className="accent">досягнення</span>
         </h2>
-        <p className={styles.achievementsDescription}>
+        <p className={`sectionDescription ${styles.achievementsDescription}`}>
           Показники, які відображають наш досвід і розвиток
         </p>
 

@@ -10,13 +10,13 @@ type WhyChooseUsProps = {
 
 const WhyChooseUs = ({ items }: WhyChooseUsProps) => {
   return (
-    <section className={styles.advantagesSection}>
-      <div className={styles.advantagesDecor}></div>
+    <section className={`sectionBase ${styles.advantagesSection}`}>
+      <div className={styles.advantagesDecor} aria-hidden="true" />
 
       <div className="container">
         <div className={styles.advantagesWrap}>
           <div className={styles.advantagesContent}>
-            <h2 className={styles.advantagesTitle}>
+            <h2 className={`sectionTitle ${styles.advantagesTitle}`}>
               Чому <span className="accent">обирають нас</span>
             </h2>
             <ul className={styles.advantagesList}>
@@ -28,11 +28,11 @@ const WhyChooseUs = ({ items }: WhyChooseUsProps) => {
                     height={24}
                     name="check"
                   />
-                  <p className={styles.advantagesDescription}>{description}</p>
+                  <p className="sectionDescription">{description}</p>
                 </li>
               ))}
             </ul>
-            <Link className={styles.advantagesLink} href="/portfolio">
+            <Link className={`linkAccent ${styles.advantagesLink}`} href="/portfolio">
               <span>Портфоліо</span>
               <Icon
                 className={styles.advantagesLinkIcon}

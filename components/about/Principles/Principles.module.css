@@ -1,9 +1,5 @@
 /* ===== Layout ===== */
 
-.principlesSection {
-  padding-block: 92px;
-}
-
 .principlesList {
   display: flex;
   flex-direction: column;
@@ -28,19 +24,8 @@
 
 /* ===== Typography ===== */
 
-.baseTypography {
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.6;
-}
-
 .principlesTitle {
   margin-bottom: 16px;
-
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 26px;
-  line-height: 1.3;
 
   text-align: center;
 }
@@ -71,11 +56,6 @@
 /* ===== Responsive ===== */
 
 @media screen and (min-width: 768px) {
-  .principlesTitle {
-    font-weight: 500;
-    font-size: 38px;
-  }
-
   .principlesList {
     flex-direction: row;
     flex-wrap: wrap;

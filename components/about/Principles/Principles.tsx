@@ -8,14 +8,12 @@ type PrinciplesProps = {
 
 const Principles = ({ items }: PrinciplesProps) => {
   return (
-    <section className={styles.principlesSection}>
+    <section className="sectionBase">
       <div className="container">
-        <h2 className={styles.principlesTitle}>
+        <h2 className={`sectionTitle ${styles.principlesTitle}`}>
           Наші <span className="accent">принципи</span>
         </h2>
-        <p
-          className={`${styles.baseTypography} ${styles.principlesDescription}`}
-        >
+        <p className={`sectionDescription ${styles.principlesDescription}`}>
           Стандарти якості та відповідальності, які ми впроваджуємо у кожному
           проєкті.
         </p>
@@ -31,7 +29,7 @@ const Principles = ({ items }: PrinciplesProps) => {
               <div className={styles.principlesItemInner}>
                 <h3 className={styles.principlesItemSubtitle}>{title}</h3>
                 <p
-                  className={`${styles.baseTypography} ${styles.principlesItemDescription}`}
+                  className={`sectionDescription ${styles.principlesItemDescription}`}
                 >
                   {description}
                 </p>
