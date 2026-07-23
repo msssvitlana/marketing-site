@@ -1,0 +1,78 @@
+.sectionContacts {
+  position: relative;
+
+  isolation: isolate;
+}
+
+.heroBackground {
+  display: none;
+}
+
+.heroEyebrow {
+  padding-left: 9px;
+  margin-bottom: 24px;
+}
+
+.heroTitle {
+  margin-bottom: 16px;
+}
+
+.heroDescription {
+  margin-bottom: 56px;
+}
+
+.heroPhone {
+  width: 100%;
+}
+
+@media screen and (min-width: 768px) {
+  .heroBackground {
+    position: absolute;
+
+    display: block;
+
+    right: 0;
+    bottom: -88px;
+
+    width: 247px;
+    height: 476px;
+
+    background: url("/images/contacts/backgrounds/map_ukraine_tablet.webp") top
+      center / cover no-repeat;
+    z-index: -1;
+  }
+
+  .heroTitle,
+  .heroDescription {
+    max-width: 522px;
+  }
+
+  .heroTitle {
+    margin-bottom: 32px;
+  }
+
+  .heroPhone {
+    width: 340px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .heroBackground {
+    bottom: -28px;
+
+    width: 710px;
+    height: 476px;
+
+    background: url("/images/contacts/backgrounds/map_ukraine_desc.webp") top
+      center / cover no-repeat;
+  }
+
+  .heroTitle,
+  .heroDescription {
+    max-width: 648px;
+  }
+
+  .heroPhone {
+    width: 312px;
+  }
+}

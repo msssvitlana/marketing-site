@@ -1,5 +1,5 @@
 import { socials } from "@/constants/social";
-import styles from "./Social.module.css";
+import styles from "./SocialLinks.module.css";
 import Icon from "../ui/Icon/Icon";
 
 type SocialLinksProps = {

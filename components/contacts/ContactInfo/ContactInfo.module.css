@@ -1,0 +1,87 @@
+.contactsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contactsInfoContainer {
+  display: flex;
+  flex-direction: column;
+
+  padding: 32px 24px;
+
+  box-shadow: 0 8px 16px -2px rgba(19, 22, 39, 0.16);
+  background-color: var(--base-light);
+}
+
+.contactsTitle {
+  margin-bottom: 24px;
+}
+
+.contactsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 42px;
+}
+
+.contactsLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone .contactsLinkIcon {
+  stroke: currentColor;
+  fill: none;
+}
+
+.email .contactsLinkIcon,
+.address .contactsLinkIcon {
+  fill: currentColor;
+}
+
+.contactsSocialContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contactsSocialTitle {
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.contactsSocialList {
+  gap: 24px;
+}
+
+.contactsMapContainer {
+  box-shadow: 0 6px 16px -2px rgba(19, 22, 39, 0.08);
+  background: var(--base-neutral-light);
+}
+
+.contactsMap {
+  width: 100%;
+  aspect-ratio: 343 / 243;
+
+  border: none;
+}
+
+@media screen and (min-width: 768px) {
+  .contactsMap {
+    aspect-ratio: auto;
+    height: 378px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .contactsWrap {
+    flex-direction: row-reverse;
+  }
+
+  .contactsInfoContainer,
+  .contactsMapContainer {
+    flex: 1;
+  }
+}
