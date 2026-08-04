@@ -1,11 +1,11 @@
 import { Contact } from "@/types/contacts";
-import { COMPANY_PHONE } from "./company";
+import { companyPhone } from "./company";
 
 export const contacts: Contact[] = [
   {
     id: "phone",
-    value: COMPANY_PHONE,
-    href: `tel:${COMPANY_PHONE}`,
+    value: companyPhone,
+    href: `tel:${companyPhone}`,
     icon: "phone",
   },
   {

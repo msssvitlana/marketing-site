@@ -1,3 +1,5 @@
+/* ===== Layout ===== */
+
 .contactsWrap {
   display: flex;
   flex-direction: column;
@@ -21,6 +23,7 @@
 .contactsList {
   display: flex;
   flex-direction: column;
+
   gap: 16px;
   margin-bottom: 42px;
 }
@@ -28,28 +31,15 @@
 .contactsLink {
   display: flex;
   align-items: center;
+
   gap: 12px;
-}
-
-.phone .contactsLinkIcon {
-  stroke: currentColor;
-  fill: none;
-}
-
-.email .contactsLinkIcon,
-.address .contactsLinkIcon {
-  fill: currentColor;
 }
 
 .contactsSocialContainer {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
 
-.contactsSocialTitle {
-  font-weight: 500;
-  font-size: 18px;
+  gap: 12px;
 }
 
 .contactsSocialList {
@@ -67,6 +57,27 @@
 
   border: none;
 }
+
+/* ===== Typography ===== */
+
+.contactsSocialTitle {
+  font-weight: 500;
+  font-size: 18px;
+}
+
+/* ===== Icons ===== */
+
+.phone .contactsLinkIcon {
+  fill: none;
+  stroke: currentColor;
+}
+
+.email .contactsLinkIcon,
+.address .contactsLinkIcon {
+  fill: currentColor;
+}
+
+/* ===== Responsive ===== */
 
 @media screen and (min-width: 768px) {
   .contactsMap {

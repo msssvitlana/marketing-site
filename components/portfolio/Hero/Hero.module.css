@@ -1,0 +1,46 @@
+/* ===== Layout ===== */
+
+.sectionHero {
+  background-color: var(--base-light);
+}
+
+/* ===== Typography ===== */
+
+.heroEyebrow {
+  padding-left: 9px;
+  margin-bottom: 24px;
+}
+
+.heroTitle {
+  margin-bottom: 16px;
+}
+
+/* ===== Responsive ===== */
+
+@media screen and (min-width: 768px) {
+  .sectionHero {
+    background: url("/images/portfolio/backgrounds/portfolio_tablet_bg.avif")
+      top center / cover no-repeat;
+  }
+
+  .heroTitle {
+    margin-bottom: 32px;
+  }
+
+  .heroTitle,
+  .heroDescription {
+    max-width: 522px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .sectionHero {
+    background: url("/images/portfolio/backgrounds/portfolio_desktop_bg.avif")
+      top center / cover no-repeat;
+  }
+
+  .heroTitle,
+  .heroDescription {
+    max-width: 648px;
+  }
+}

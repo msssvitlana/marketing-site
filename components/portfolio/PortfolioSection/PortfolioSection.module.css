@@ -1,0 +1,106 @@
+/* ===== Layout ===== */
+
+.sectionPortfolio {
+  padding-block: 16px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 32px;
+
+  padding: 8px;
+  border-radius: 2px;
+
+  box-shadow: 0 6px 16px -2px rgba(19, 22, 39, 0.08);
+  background-color: var(--base-light);
+}
+
+.galleryWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  transition: grid-template-rows 0.3s ease;
+}
+
+.galleryWrapper.open {
+  grid-template-rows: 1fr;
+}
+
+.galleryWrapper > * {
+  overflow: hidden;
+}
+
+/* ===== Typography ===== */
+
+.sectionTitle {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* ===== Controls ===== */
+
+.sectionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px;
+
+  color: inherit;
+
+  transition: transform 0.3s ease;
+}
+
+.sectionBtn.open {
+  transform: rotate(-180deg);
+}
+
+.sectionBtnIcon {
+  fill: currentColor;
+}
+
+/* ===== Responsive ===== */
+
+@media screen and (min-width: 768px) {
+  .sectionPortfolio {
+    padding-block: 46px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 56px;
+
+    padding: 0;
+    border-radius: 0;
+
+    box-shadow: none;
+    background-color: var(--base-white);
+  }
+
+  .sectionTitle {
+    margin-inline: auto;
+    max-width: 560px;
+
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .sectionBtn {
+    display: none;
+  }
+
+  .galleryWrapper {
+    grid-template-rows: 1fr;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .sectionPortfolio {
+    padding-block: 60px;
+  }
+}

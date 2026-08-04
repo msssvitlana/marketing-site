@@ -5,7 +5,7 @@ import SocialLinks from "../SocialLinks/SocialLinks";
 import PhoneLink from "../ui/PhoneLink/PhoneLink";
 import styles from "./Menu.module.css";
 import MenuCloseButton from "./MenuCloseButton";
-import { COMPANY_PHONE } from "@/constants/company";
+import { companyPhone } from "@/constants/company";
 
 type MenuProps = {
   onClose: () => void;
@@ -31,7 +31,7 @@ const Menu = ({ onClose, isOpen }: MenuProps) => {
       <div className={`${styles.menuBody} ${isOpen ? styles.open : ""}`}>
         <NavigationPanel onClose={onClose} />
         <div className={styles.menuActions}>
-          <PhoneLink phone={COMPANY_PHONE} className={styles.phoneNumber} />
+          <PhoneLink phone={companyPhone} className={styles.phoneNumber} />
           <div className={styles.menuActionsInner}>
             <SocialLinks />
           </div>

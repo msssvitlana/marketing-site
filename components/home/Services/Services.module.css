@@ -1,0 +1,100 @@
+/* ===== Layout ===== */
+
+.servicesList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.servicesItemImageWrap {
+   position: relative;
+
+  width: 100%;
+  aspect-ratio: 344 / 208;
+
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.servicesItemImage {
+  object-fit: cover;
+}
+
+.servicesItemContent {
+  padding: 32px 16px;
+}
+
+.servicesLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border-radius: 2px;
+  padding-block: 16px;
+}
+
+/* ===== Typography ===== */
+
+.servicesTitle {
+  margin-bottom: 16px;
+
+  text-align: center;
+}
+
+.servicesDescription {
+  margin-bottom: 56px;
+
+  text-align: center;
+}
+
+.servicesItemTitle {
+  margin-bottom: 18px;
+
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.servicesItemDescription {
+  margin-bottom: 36px;
+}
+
+/* ===== Icons ===== */
+
+.servicesIcon {
+  fill: currentColor;
+}
+
+/* ===== Responsive ===== */
+
+@media screen and (min-width: 768px) {
+  .servicesDescription {
+    max-width: 506px;
+
+    margin-inline: auto;
+  }
+
+  .servicesList {
+    /* макет: ограничение ширины карточки на планшете */
+    padding-inline: 28px;
+  }
+
+  .servicesItemDescription {
+    margin-bottom: 33px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .servicesList {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    padding-inline: 0;
+
+    gap: 36px 24px;
+  }
+
+  .servicesItem {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}

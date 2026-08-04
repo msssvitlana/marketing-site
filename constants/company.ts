@@ -1,10 +1,13 @@
 import {
   CompanyAdvantage,
   CompanyPrinciple,
+  CompanyService,
   CompanyStat,
+  CompanyWorkProcessStep,
+  CompanyFeature,
 } from "@/types/company";
 
-export const COMPANY_PHONE = "+380673327701";
+export const companyPhone = "+380673327701";
 
 export const companyStats: CompanyStat[] = [
   {
@@ -31,11 +34,11 @@ export const companyStats: CompanyStat[] = [
 
 export const companyPrinciples: CompanyPrinciple[] = [
   {
-    id: "analytics",
+    id: "quality",
     title: "Висока якість",
     description:
       "Перевірені матеріали та сучасне обладнання для найкращого результату.",
-    icon: "analytics",
+    icon: "quality",
   },
   {
     id: "lightbulb",
@@ -80,5 +83,91 @@ export const companyAdvantages: CompanyAdvantage[] = [
   {
     id: "support",
     description: "Консультації та підтримка на всіх етапах.",
+  },
+];
+
+export const companyFeatures: CompanyFeature[] = [
+  {
+    id: "approach",
+    label: "Комплексний підхід",
+    icon: "approach",
+  },
+  {
+    id: "individual",
+    label: "Індивідуальні рішення",
+    icon: "individual",
+  },
+  {
+    id: "project",
+    label: "Складні проєкти",
+    icon: "project",
+  },
+  {
+    id: "team",
+    label: "Досвідчена команда",
+    icon: "team",
+  },
+];
+
+export const companyServices: CompanyService[] = [
+  {
+    id: "print",
+    anchor: "print-large-format",
+    photo: "/images/portfolio/printing/rescue-vehicle-branding.avif",
+    title: "Поліграфія і широкоформатний друк",
+    description:
+      "Професійні рішення для створення будь-якої друкованої продукції — від базових матеріалів до складних багатосторінкових та брендованих виробів. Забезпечуємо повний цикл: від підбору матеріалів і технологій до виготовлення та монтажу, гарантуючи оптимальний результат за якістю, термінами та бюджетом.",
+  },
+  {
+    id: "window",
+    anchor: "window-display-decor",
+    photo: "/images/portfolio/printing/rescue-vehicle-branding.avif",
+    title: "Оформлення вітрин і декор інтер'єру",
+    description:
+      "Професійне рішення для перетворення вікон магазинів та офісів на функціональні елементи маркетингу та інтер’єру. Послуга охоплює повний цикл робіт: від зовнішнього брендування фасадів до внутрішнього зонування простору.",
+  },
+  {
+    id: "outdoor",
+    anchor: "outdoor-advertising",
+    photo: "/images/portfolio/printing/rescue-vehicle-branding.avif",
+    title: "Зовнішня реклама",
+    description:
+      "Комплексні рішення для створення ефективної зовнішньої реклами будь-якого масштабу — від локальних вивісок до великих рекламних конструкцій. Використовуємо сучасні технології, якісні матеріали та професійну світлотехніку, щоб забезпечити максимальну видимість і довговічність ваших рекламних рішень.",
+  },
+  {
+    id: "nonpromo",
+    anchor: "non-promotional-products",
+    photo: "/images/portfolio/printing/rescue-vehicle-branding.avif",
+    title: "Нерекламна продукція",
+    description:
+      "Функціональні рішення для облаштування комерційних та офісних просторів, що поєднують практичність і сучасний вигляд. Від індивідуальних металоконструкцій до систем освітлення та підсвітки — створюємо елементи, які покращують простір, підвищують комфорт і підкреслюють стиль вашого бізнесу.",
+  },
+];
+
+export const workProcess: CompanyWorkProcessStep[] = [
+  {
+    id: "task-analysis",
+    step: 1,
+    title: "Аналіз задачі",
+    description: "Детально вивчаємо ваші потреби та цілі проєкту.",
+  },
+  {
+    id: "concept-development",
+    step: 2,
+    title: "Розробка концепції",
+    description: "Створюємо дизайн-проєкт з урахуванням ваших побажань.",
+  },
+  {
+    id: "production",
+    step: 3,
+    title: "Виробництво",
+    description: "Використовуємо сучасне обладнання та якісні матеріали.",
+  },
+  {
+    id: "implementation",
+    step: 4,
+    title: "Монтаж / реалізація",
+    description:
+      "Виконуємо професійний монтаж та забезпечуємо якісний результат.",
   },
 ];

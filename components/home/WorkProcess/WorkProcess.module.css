@@ -1,0 +1,72 @@
+/* ===== Layout ===== */
+
+.workProcessList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.workProcessItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding-bottom: 26px;
+}
+
+.workProcessStep {
+  display: block;
+
+  font-family: var(--font-roboto);
+  font-weight: 600;
+  font-size: 68px;
+  line-height: 1;
+
+  color: transparent;
+  -webkit-text-stroke: 2px var(--base-danger);
+}
+
+/* ===== Typography ===== */
+
+.workProcessTitle {
+  margin-bottom: 16px;
+
+  text-align: center;
+}
+
+.workProcessDescription {
+  margin-bottom: 56px;
+
+  text-align: center;
+}
+
+.workProcessItemTitle {
+  margin-bottom: 4px;
+
+  font-weight: 500;
+  font-size: 22px;
+}
+
+.workProcessItemDescription {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ===== Responsive ===== */
+
+@media screen and (min-width: 768px) {
+  .workProcessList {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .workProcessItem {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .workProcessItem {
+    flex-basis: calc((100% - 72px) / 4);
+  }
+}
