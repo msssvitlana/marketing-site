@@ -1,0 +1,66 @@
+/* ===== Layout ===== */
+
+.heroSection {
+  background: url("/images/home/backgrounds/main_mobile_bg.avif")
+    top center / cover no-repeat;
+}
+
+.heroPhone {
+  width: 100%;
+}
+
+/* ===== Typography ===== */
+
+.heroEyebrow {
+  padding-left: 8px;
+  margin-bottom: 24px;
+}
+
+.heroTitle {
+  margin-bottom: 16px;
+}
+
+.heroDescription {
+  margin-bottom: 56px;
+}
+
+/* ===== Responsive ===== */
+
+@media screen and (min-width: 768px) {
+  .heroSection {
+    background: url("/images/home/backgrounds/main_tablet_bg.avif")
+      top center / cover no-repeat;
+  }
+
+  .heroTitle {
+    margin-bottom: 32px;
+    max-width: 522px;
+  }
+
+  .heroDescription {
+    max-width: 522px;
+  }
+
+  .heroPhone {
+    width: 340px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .heroSection {
+    background: url("/images/home/backgrounds/main_desktop_bg.avif")
+      top center / cover no-repeat;
+  }
+
+  .heroTitle {
+    max-width: 761px;
+  }
+
+  .heroDescription {
+    max-width: 536px;
+  }
+
+  .heroPhone {
+    width: 312px;
+  }
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { COMPANY_PHONE } from "@/constants/company";
+import { companyPhone } from "@/constants/company";
 import PhoneLink from "@/components/ui/PhoneLink/PhoneLink";
 
 import HeaderBar from "./HeaderBar";
@@ -51,7 +51,7 @@ const Header = () => {
 
             <MenuToggleButton onClick={openMenu} />
 
-            <PhoneLink phone={COMPANY_PHONE} className={styles.headerPhone} />
+            <PhoneLink phone={companyPhone} className={styles.headerPhone} />
           </div>
         </HeaderBar>
       </header>

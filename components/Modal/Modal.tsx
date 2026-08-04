@@ -31,8 +31,7 @@ const Modal = ({ children, isOpen, onClose }: ModalProps) => {
     };
   }, [isOpen, onClose]);
 
-  // if (!isOpen) return null;
-  if (typeof window === "undefined") return null;
+  if (!isOpen) return null;
 
   return createPortal(
     <div

@@ -1,0 +1,51 @@
+/* ===== Layout ===== */
+
+.ctaWrap {
+  padding: 32px 16px;
+  border-radius: 2px;
+
+  box-shadow: 0 8px 16px -2px rgba(19, 22, 39, 0.16);
+  background-color: var(--base-light);
+}
+
+.ctaPhone {
+  width: 100%;
+}
+
+/* ===== Typography ===== */
+
+.ctaTitle {
+  margin-bottom: 24px;
+
+  text-align: center;
+}
+
+.ctaDescription {
+  margin-bottom: 36px;
+
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+
+@media screen and (min-width: 768px) {
+  .ctaWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ctaDescription {
+    max-width: 588px;
+  }
+
+  .ctaPhone {
+    width: 373px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .ctaPhone {
+    width: 312px;
+  }
+}

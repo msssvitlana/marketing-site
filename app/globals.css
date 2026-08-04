@@ -241,10 +241,6 @@ button {
   transform: scale(1.02);
 }
 
-.linkAccent:active {
-  color: var(--base-danger-darker);
-}
-
 .linkDefault {
   font-weight: 400;
   font-size: 18px;
@@ -261,6 +257,7 @@ button {
   transform: scale(1.02);
 }
 
+.linkAccent:active,
 .linkDefault:active {
   color: var(--base-danger-darker);
 }

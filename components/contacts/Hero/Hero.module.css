@@ -1,3 +1,5 @@
+/* ===== Layout ===== */
+
 .sectionContacts {
   position: relative;
 
@@ -7,6 +9,12 @@
 .heroBackground {
   display: none;
 }
+
+.heroPhone {
+  width: 100%;
+}
+
+/* ===== Typography ===== */
 
 .heroEyebrow {
   padding-left: 9px;
@@ -21,9 +29,7 @@
   margin-bottom: 56px;
 }
 
-.heroPhone {
-  width: 100%;
-}
+/* ===== Responsive ===== */
 
 @media screen and (min-width: 768px) {
   .heroBackground {

@@ -15,3 +15,25 @@ export type CompanyAdvantage = {
   id: string;
   description: string;
 };
+
+export type CompanyFeature = {
+  id: string;
+  href?: string;
+  label: string;
+  icon: string;
+};
+
+export type CompanyService = {
+  id: string;
+  anchor: string;
+  photo: string;
+  title: string;
+  description: string;
+};
+
+export type CompanyWorkProcessStep = {
+  id: string;
+  step: number;
+  title: string;
+  description: string;
+};

@@ -1,6 +1,6 @@
 import PhoneLink from "@/components/ui/PhoneLink/PhoneLink";
 import styles from "./Hero.module.css";
-import { COMPANY_PHONE } from "@/constants/company";
+import { companyPhone } from "@/constants/company";
 
 const Hero = () => {
   return (
@@ -18,7 +18,7 @@ const Hero = () => {
 
         <PhoneLink
           className={`buttonPrimary ${styles.heroPhone}`}
-          phone={COMPANY_PHONE}
+          phone={companyPhone}
         >
           Зателефонувати
         </PhoneLink>
