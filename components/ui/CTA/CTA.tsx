@@ -1,18 +1,23 @@
-import PhoneLink from "@/components/ui/PhoneLink/PhoneLink";
-import styles from "./CTA.module.css";
 import { companyPhone } from "@/constants/company";
+import PhoneLink from "../PhoneLink/PhoneLink";
+import styles from "./CTA.module.css";
 
-const CTA = () => {
+type CTAPops = {
+  accent: string;
+  title: string;
+  description: string;
+};
+
+const CTA = ({ accent, title, description }: CTAPops) => {
   return (
-    <section className="sectionLast">
+    <section className={styles.sectionCTA}>
       <div className="container">
         <div className={styles.ctaWrap}>
           <h2 className={`sectionTitle ${styles.ctaTitle}`}>
-            <span className="accent">Маєте ідею? </span> Реалізуємо її разом
+            {title} <span className="accent">{accent}</span>
           </h2>
           <p className={`sectionDescription ${styles.ctaDescription}`}>
-            Зв&apos;яжіться з нами та отримайте безкоштовну консультацію від наших
-            експертів.
+            {description}
           </p>
           <PhoneLink
             className={`buttonPrimary ${styles.ctaPhone}`}

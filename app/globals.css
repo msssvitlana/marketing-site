@@ -91,18 +91,10 @@ button {
   padding-block: 92px;
 }
 
-.sectionLast {
-  padding-block: 72px;
-}
-
 @media screen and (min-width: 768px) {
   .container {
     max-width: 1024px;
     padding-inline: 32px;
-  }
-
-  .sectionLast {
-    padding-block: 92px 102px;
   }
 }
 
