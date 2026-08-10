@@ -10,7 +10,7 @@ const FooterBottom = () => {
 
       <p className={styles.footerBottomText}>
         Розроблено{" "}
-        <Link className={styles.footerBottomLink} href="#">
+        <Link className={styles.footerBottomLink} href="/developers">
           DevCraft
         </Link>
       </p>
