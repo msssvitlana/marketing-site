@@ -3,7 +3,7 @@
 import { GalleryImage } from "@/types/gallery";
 import styles from "./Gallery.module.css";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "@/components/ui/Button/Button";
 import Icon from "@/components/ui/Icon/Icon";
 
@@ -13,6 +13,69 @@ type GalleryProps = {
 
 const Gallery = ({ images }: GalleryProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  const thumbnailsRef = useRef<HTMLUListElement>(null);
+
+  const handleScrollCheck = () => {
+    const isMobile = window.matchMedia("(max-width: 767px)");
+
+    if (!isMobile.matches) return;
+
+    const thumbnails = thumbnailsRef.current;
+
+    if (!thumbnails) return;
+    const thumbnailsRect = thumbnails.getBoundingClientRect();
+
+    const thumbnailsCenter = thumbnailsRect.left + thumbnailsRect.width / 2;
+
+    const thumbnailItems = thumbnails.querySelectorAll("li");
+
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    thumbnailItems.forEach((item, index) => {
+      const rect = item.getBoundingClientRect();
+
+      const center = rect.left + rect.width / 2;
+
+      const distance = Math.abs(center - thumbnailsCenter);
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    setCurrentIndex(closestIndex);
+  };
+
+  useEffect(() => {
+    const isDesktop = window.matchMedia("(min-width: 1440px)");
+
+    if (!isDesktop.matches) return;
+
+    const thumbnails = thumbnailsRef.current;
+
+    if (!thumbnails) return;
+
+    const thumbnailItems = thumbnails.querySelectorAll("li");
+
+    const selectedThumbnail = thumbnailItems[currentIndex];
+
+    if (!selectedThumbnail) return;
+
+    const thumbnailsRect = thumbnails.getBoundingClientRect();
+    const selectedThumbnailRect = selectedThumbnail.getBoundingClientRect();
+
+    const thumbnailsCenter = thumbnailsRect.left + thumbnailsRect.width / 2;
+
+    const selectedThumbnailCenter =
+      selectedThumbnailRect.left + selectedThumbnailRect.width / 2;
+
+    const distance = selectedThumbnailCenter - thumbnailsCenter;
+
+    thumbnails.scrollLeft += distance;
+  }, [currentIndex]);
 
   const selectedImage = images[currentIndex];
 
@@ -28,9 +91,9 @@ const Gallery = ({ images }: GalleryProps) => {
     if (currentIndex < images.length - 1) setCurrentIndex(currentIndex + 1);
   };
 
-  console.log(images);
-  console.log(currentIndex);
-  console.log(selectedImage);
+  const handleClick = (index: number) => {
+    setCurrentIndex(index);
+  };
 
   return (
     <section className={styles.sectionGallery}>
@@ -40,6 +103,7 @@ const Gallery = ({ images }: GalleryProps) => {
           className={styles.galleryBtn}
           aria-label="Попереднє зображення"
           onClick={handlePrev}
+          disabled={currentIndex === 0}
         >
           <Icon
             width={24}
@@ -60,6 +124,7 @@ const Gallery = ({ images }: GalleryProps) => {
           className={styles.galleryBtn}
           aria-label="Наступне зображення"
           onClick={handleNext}
+          disabled={currentIndex === images.length - 1}
         >
           <Icon
             width={24}
@@ -70,9 +135,19 @@ const Gallery = ({ images }: GalleryProps) => {
         </Button>
       </div>
 
-      <ul className={styles.galleryThumbnails}>
-        {images.map(({ id, alt, src }) => (
-          <li className={styles.galleryThumbnailsItem} key={id}>
+      <ul
+        className={styles.galleryThumbnails}
+        ref={thumbnailsRef}
+        onScroll={handleScrollCheck}
+      >
+        {images.map(({ id, alt, src }, index) => (
+          <li
+            className={`${styles.galleryThumbnailsItem} ${
+              currentIndex === index ? styles.galleryThumbnailsItemActive : ""
+            }`}
+            key={id}
+            onClick={() => handleClick(index)}
+          >
             <Image
               className={styles.galleryThumbnailsImage}
               src={src}

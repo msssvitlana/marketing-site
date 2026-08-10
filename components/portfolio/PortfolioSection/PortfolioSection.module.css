@@ -1,21 +1,20 @@
 /* ===== Layout ===== */
-
-.sectionPortfolio {
-  padding-block: 16px;
-}
-
 .sectionHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  margin-bottom: 32px;
+  margin-bottom: 0;
 
   padding: 8px;
   border-radius: 2px;
 
   box-shadow: 0 6px 16px -2px rgba(19, 22, 39, 0.08);
   background-color: var(--base-light);
+}
+
+.sectionHeader.open {
+  margin-bottom: 32px;
 }
 
 .galleryWrapper {
@@ -66,12 +65,8 @@
 /* ===== Responsive ===== */
 
 @media screen and (min-width: 768px) {
-  .sectionPortfolio {
-    padding-block: 46px;
-  }
-
   .sectionHeader {
-    margin-bottom: 56px;
+    margin-bottom: 42px;
 
     padding: 0;
     border-radius: 0;
@@ -100,7 +95,7 @@
 }
 
 @media screen and (min-width: 1440px) {
-  .sectionPortfolio {
-    padding-block: 60px;
+  .sectionHeader {
+    margin-bottom: 56px;
   }
 }
