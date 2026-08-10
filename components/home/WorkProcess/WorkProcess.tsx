@@ -1,5 +1,6 @@
 import { CompanyWorkProcessStep } from "@/types/company";
 import styles from "./WorkProcess.module.css";
+import Icon from "@/components/ui/Icon/Icon";
 
 type WorkProcessProps = {
   companyWorkProcess: CompanyWorkProcessStep[];
@@ -18,9 +19,16 @@ const WorkProcess = ({ companyWorkProcess }: WorkProcessProps) => {
         </p>
 
         <ul className={styles.workProcessList}>
-          {companyWorkProcess.map(({ id, step, title, description }) => (
+          {companyWorkProcess.map(({ id, stepIcon, title, description }) => (
             <li className={styles.workProcessItem} key={id}>
-              <span className={styles.workProcessStep}>{step}</span>
+              <div className={styles.workProcessIconWrap}>
+                <Icon
+                  className={styles.workProcessIcon}
+                  width={stepIcon.width}
+                  height={53}
+                  name={stepIcon.icon}
+                />
+              </div>
               <div className={styles.workProcessText}>
                 <h3 className={styles.workProcessItemTitle}>{title}</h3>
                 <p className={styles.workProcessItemDescription}>

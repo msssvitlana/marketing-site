@@ -31,9 +31,14 @@ export type CompanyService = {
   description: string;
 };
 
+export type CompanyWorkProcessStepIcon = {
+  icon: string;
+  width: number;
+};
+
 export type CompanyWorkProcessStep = {
   id: string;
-  step: number;
+  stepIcon: CompanyWorkProcessStepIcon;
   title: string;
   description: string;
 };
