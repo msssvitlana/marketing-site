@@ -1,7 +1,34 @@
 import { createNavChildren } from "@/helper/utils";
-import { NavigationItem, ServiceCategory } from "@/types/nav";
+import {
+  NavigationItem,
+  portfolioCategory,
+  ServiceCategory,
+} from "@/types/nav";
 
 const serviceCategories: ServiceCategory[] = [
+  {
+    id: "outdoor",
+    label: "Зовнішня реклама",
+    anchor: "outdoor-advertising",
+  },
+  {
+    id: "window",
+    label: "Оформлення вітрин і декор інтер'єру",
+    anchor: "window-display-decor",
+  },
+  {
+    id: "print",
+    label: "Поліграфія і широкоформатний друк",
+    anchor: "print-large-format",
+  },
+  {
+    id: "nonpromo",
+    label: "Нерекламна продукція",
+    anchor: "non-promotional-products",
+  },
+];
+
+const portfolioCategories: portfolioCategory[] = [
   {
     id: "outdoor",
     label: "Зовнішня реклама",
@@ -42,7 +69,7 @@ const navChildrenServices: NavigationItem[] = [
 ];
 const navChildrenPortfolio: NavigationItem[] = [
   allPortfolioItem,
-  ...createNavChildren("/portfolio", serviceCategories),
+  ...createNavChildren("/portfolio", portfolioCategories),
 ];
 
 export const navService: NavigationItem[] = createNavChildren(

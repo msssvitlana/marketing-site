@@ -8,12 +8,16 @@ import React, { useState } from "react";
 import { GalleryImage } from "@/types/gallery";
 
 type PortfolioSectionProps = {
-  title: React.ReactNode;
+  anchor: string;
+  accent: string;
+  title: string;
   images: GalleryImage[];
   classNameSection?: string;
 };
 
 const PortfolioSection = ({
+  anchor,
+  accent,
   title,
   images,
   classNameSection,
@@ -23,15 +27,27 @@ const PortfolioSection = ({
   const toggleGallery = () => setIsOpenGallery((prev) => !prev);
 
   return (
-    <section className={`${styles.sectionPortfolio} ${classNameSection ?? ""}`}>
+    <section
+      id={anchor}
+      className={`${styles.sectionPortfolio}  ${classNameSection ?? ""} `}
+    >
       <div className="container">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>{title}</h2>
+        <div
+          className={`${styles.sectionHeader} ${isOpenGallery ? styles.open : ""}`}
+        >
+          <h2 className={styles.sectionTitle}>
+            <span className={`accent ${styles.sectionTitleNormal}`}>
+              {accent}
+            </span>{" "}
+            {title}
+          </h2>
           <Button
             onClick={toggleGallery}
             className={`${styles.sectionBtn} ${isOpenGallery ? styles.open : ""}`}
             type="button"
-            aria-label="Показати зображення"
+            aria-label={
+              isOpenGallery ? "Сховати зображення" : "Показати зображення"
+            }
             aria-expanded={isOpenGallery}
           >
             <Icon

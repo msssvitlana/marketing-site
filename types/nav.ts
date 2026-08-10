@@ -10,3 +10,9 @@ export type ServiceCategory = {
   label: string;
   anchor: string;
 };
+
+export type portfolioCategory = {
+  id: string;
+  label: string;
+  anchor: string;
+};
