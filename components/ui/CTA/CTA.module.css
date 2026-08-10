@@ -1,4 +1,7 @@
 /* ===== Layout ===== */
+.sectionCTA {
+  padding-block: 72px;
+}
 
 .ctaWrap {
   display: flex;
@@ -33,6 +36,10 @@
 /* ===== Responsive ===== */
 
 @media screen and (min-width: 768px) {
+  .sectionCTA {
+    padding-block: 92px 102px;
+  }
+
   .ctaDescription {
     max-width: 571px;
 
