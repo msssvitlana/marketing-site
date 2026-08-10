@@ -147,25 +147,37 @@ export const companyServices: CompanyService[] = [
 export const workProcess: CompanyWorkProcessStep[] = [
   {
     id: "task-analysis",
-    step: 1,
+    stepIcon: {
+      icon: "step-1",
+      width: 25,
+    },
     title: "Аналіз задачі",
     description: "Детально вивчаємо ваші потреби та цілі проєкту.",
   },
   {
     id: "concept-development",
-    step: 2,
+    stepIcon: {
+      icon: "step-2",
+      width: 38,
+    },
     title: "Розробка концепції",
     description: "Створюємо дизайн-проєкт з урахуванням ваших побажань.",
   },
   {
     id: "production",
-    step: 3,
+    stepIcon: {
+      icon: "step-3",
+      width: 37,
+    },
     title: "Виробництво",
     description: "Використовуємо сучасне обладнання та якісні матеріали.",
   },
   {
     id: "implementation",
-    step: 4,
+    stepIcon: {
+      icon: "step-4",
+      width: 40,
+    },
     title: "Монтаж / реалізація",
     description:
       "Виконуємо професійний монтаж та забезпечуємо якісний результат.",

@@ -8,22 +8,23 @@
 
 .workProcessItem {
   display: flex;
-  align-items: flex-start;
   gap: 12px;
 
   padding-bottom: 26px;
 }
 
-.workProcessStep {
-  display: block;
+.workProcessIconWrap {
+  display: flex;
+  justify-content: center;
 
-  font-family: var(--font-roboto);
-  font-weight: 600;
-  font-size: 68px;
-  line-height: 1;
+  flex: 0 0 40px;
 
-  color: transparent;
-  -webkit-text-stroke: 2px var(--base-danger);
+  padding-top: 3px;
+}
+
+.workProcessIcon {
+  fill: none;
+  stroke: var(--base-danger);
 }
 
 /* ===== Typography ===== */
